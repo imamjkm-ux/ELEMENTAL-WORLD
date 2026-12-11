@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0e1c26">
+<title>JKM: Elemental World</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<canvas id="game"></canvas>
+
+<!-- Layar muat -->
+<div id="loading">
+  <div class="loading-title">JKM: ELEMENTAL WORLD</div>
+  <div class="loading-sub">Membangun pulau...</div>
+</div>
+
+<!-- Kotak error (muncul kalau Three.js atau kode gagal dimuat) -->
+<div id="errorBox">
+  <div class="error-card">
+    <strong>Game gagal dimuat</strong>
+    <p id="errorText">Three.js tidak ditemukan. Periksa koneksi internet, atau letakkan file three.min.js di folder yang sama dengan index.html.</p>
+  </div>
+</div>
+
+<!-- HUD -->
+<div id="hud">
+  <div id="topLeft" class="panel">
+    <div class="label">Stamina</div>
+    <div class="bar"><div id="staminaFill"></div></div>
+  </div>
+
+  <div id="topRight" class="panel">
+    <div id="statusText">Diam</div>
+    <div id="infoText">-- FPS</div>
+  </div>
+
+  <div id="hint">Geser kiri untuk bergerak. Geser kanan untuk memutar kamera. Dorong joystick penuh untuk berlari.</div>
+
+  <!-- Joystick virtual -->
+  <div id="joyZone"></div>
+  <div id="joyBase"><div id="joyKnob"></div></div>
+
+  <!-- Tombol lompat -->
+  <button id="btnJump" type="button">LOMPAT</button>
+</div>
+
+<!-- Three.js: coba file lokal dulu, kalau tidak ada pakai CDN -->
+<script src="three.min.js"></script>
+<script>
+  if (typeof THREE === 'undefined') {
+    document.write('<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"><\/script>');
+  }
+</script>
+<script src="game.js"></script>
+</body>
+</html>
